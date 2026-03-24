@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% if intro %}
+    <div class="hero mb-4">
+    <h1>{{intro.titre}}</h1>
+
+  </div>
+<div class="">
+<p> {{intro.contenu | safe}} </p>
+</div>
+{% elif setting %}
+<div class="hero mb-4">
+    <h1>{{setting.titre}}</h1>
+
+  </div>
+<div class="">
+<p> {{setting.contenu | safe}} </p>
+</div>
+{% elif dashboard %}
+<div class="hero mb-4">
+    <h1>{{dashboard.titre}}</h1>
+
+  </div>
+<div class="">
+<p> {{dashboard.contenu | safe}} </p>
+</div>
+  {% else %}
+  <div class="hero mb-4">
+    <h1>{{setting.titre}}</h1>
+
+    <p class="lead text-muted">Tout ce qu'il faut savoir pour démarrer et maîtriser notre plateforme.</p>
+  </div>
+
+  <div class="docs-grid">
+  {% for sub_cat in sub_categories %}
+    <a href="{% url 'manual:article_detail' sub_cat.categorie.slug sub_cat.key_sub %}" class="doc-card">
+      <h3>{{sub_cat.icone}} {{sub_cat.titre}}</h3>
+      <p>{{sub_cat.description}}</p>
+    </a>
+  {% endfor %}
+
+  </div>
+  {% endif %}
+
+
+{% endblock %}

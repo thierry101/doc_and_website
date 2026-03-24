@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation CRM - Style Jira</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #172B4D; }
+
+        /* --- Sidebar & Navigation --- */
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            background-color: #F4F5F7;
+            border-right: 1px solid #EBECF0;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar .nav-link {
+            color: #42526E;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar .nav-link i { margin-right: 10px; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: #EBECF0;
+            color: #0052CC;
+        }
+
+        /* --- Top Search Bar (Mobile & Desktop) --- */
+        .top-search {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .top-search input {
+            background-color: #FFFFFF;
+            border: 2px solid #DFE1E6;
+            padding-left: 40px;
+            border-radius: 3px;
+            height: 40px;
+        }
+
+        .top-search i {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            color: #6B778C;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: 280px;
+            padding: 3rem 10%;
+            transition: all 0.3s;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .sidebar { left: -280px; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; padding: 2rem; }
+            .mobile-header { display: flex !important; }
+        }
+
+        .mobile-header {
+            display: none;
+            background: #0052CC;
+            color: white;
+            padding: 10px 20px;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+        }
+
+        /* Jira Boxes */
+        .info-box {
+            background-color: #EAE6FF;
+            border-left: 5px solid #403294;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-header">
+    <span class="fw-bold">CRM Documentation</span>
+    <button class="btn text-white" id="sidebarCollapse">
+        <i class="bi bi-list fs-3"></i>
+    </button>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <div class="px-3 mb-4 d-none d-lg-block">
+        <h5 class="fw-bold text-primary mb-0">CRM Docs</h5>
+        <small class="text-muted">Documentation Officielle</small>
+    </div>
+
+    <div class="top-search px-2">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control" placeholder="Rechercher une aide...">
+    </div>
+
+    <nav class="nav flex-column">
+        <a class="nav-link active" href="#"><i class="bi bi-house"></i> Introduction</a>
+        <a class="nav-link" href="#"><i class="bi bi-gear"></i> Configuration</a>
+        
+        <h6 class="mt-4 px-3 text-uppercase text-muted small fw-bold">Fonctionnalités</h6>
+        <a class="nav-link" href="#"><i class="bi bi-people"></i> Contacts</a>
+        <a class="nav-link" href="#"><i class="bi bi-graph-up-arrow"></i> Opportunités</a>
+        <a class="nav-link" href="#"><i class="bi bi-calendar-event"></i> Calendrier</a>
+        
+        <h6 class="mt-4 px-3 text-uppercase text-muted small fw-bold">Support</h6>
+        <a class="nav-link" href="#"><i class="bi bi-question-circle"></i> FAQ</a>
+    </nav>
+</div>
+
+<main class="main-content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Guide de démarrage</a></li>
+            <li class="breadcrumb-item active">Introduction</li>
+        </ol>
+    </nav>
+
+    <section id="intro">
+        <h1 class="display-6 fw-bold">Prise en main du CRM</h1>
+        <p class="text-muted fs-5">Apprenez à configurer votre espace de travail en moins de 5 minutes.</p>
+        
+        <hr class="my-4">
+
+        <h3>Concept de base</h3>
+        <p>Notre CRM est structuré comme un entonnoir de vente (pipeline). Chaque interaction avec un client est tracée pour vous donner une visibilité totale sur votre business.</p>
+
+        <div class="info-box">
+            <h6 class="fw-bold"><i class="bi bi-info-circle-fill me-2"></i>Astuce de Pro</h6>
+            Utilisez les raccourcis clavier <code>Ctrl + K</code> pour ouvrir la recherche rapide n'importe où dans l'application.
+        </div>
+    </section>
+
+    <section id="features" class="mt-5">
+        <h2>Naviguer dans l'interface</h2>
+        <p>L'interface se décompose en trois zones majeures que vous retrouverez sur chaque page.</p>
+        <div class="bg-light border rounded p-4 text-center my-4">
+            <p class="text-muted small">[Image de l'interface utilisateur du CRM avec annotations des zones]</p>
+        </div>
+    </section>
+</main>
+
+<script>
+    document.getElementById('sidebarCollapse').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('active');
+    });
+
+    // Fermer la sidebar si on clique à l'extérieur (sur mobile)
+    document.addEventListener('click', function(event) {
+        const sidebar = document.getElementById('sidebar');
+        const btn = document.getElementById('sidebarCollapse');
+        if (window.innerWidth <= 992) {
+            if (!sidebar.contains(event.target) && !btn.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

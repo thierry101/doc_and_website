@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonDocs — Documentation</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0d6efd;
+--primary-soft:#eef6ff;
+--bg-light:#f8f9fc;
+--sidebar-width:250px;
+--navbar-height:60px;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background-color:var(--bg-light);
+color:#334155;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:var(--primary);
+height:var(--navbar-height);
+padding:0 1rem;
+position:sticky;
+top:0;
+display:flex;
+align-items:center;
+gap:1rem;
+z-index:1060;
+}
+
+.navbar-left{
+display:flex;
+align-items:center;
+gap:0.5rem;
+}
+
+.navbar-brand{
+font-weight:700;
+color:white !important;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.search-box{
+margin-left:auto;
+max-width:300px;
+position:relative;
+}
+
+.search-box input{
+border-radius:20px;
+border:none;
+padding:0.4rem 2.5rem 0.4rem 1rem;
+font-size:0.9rem;
+background:rgba(255,255,255,0.2);
+color:white;
+transition:0.3s;
+}
+
+.search-box input::placeholder{
+color:rgba(255,255,255,0.7);
+}
+
+.search-box input:focus{
+background:white;
+color:var(--primary);
+outline:none;
+box-shadow:none;
+}
+
+.search-box::after{
+content:'🔍';
+position:absolute;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+pointer-events:none;
+}
+
+/* LAYOUT */
+
+.main-wrapper{
+display:flex;
+min-height:calc(100vh - var(--navbar-height));
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:var(--sidebar-width);
+background:white;
+border-right:1px solid #e2e8f0;
+padding:2rem 1.2rem;
+position:sticky;
+top:var(--navbar-height);
+height:calc(100vh - var(--navbar-height));
+overflow-y:auto;
+}
+
+.sidebar-title{
+font-size:0.75rem;
+text-transform:uppercase;
+color:#94a3b8;
+font-weight:700;
+margin:1.5rem 0 1rem 0;
+}
+
+.sidebar a{
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 15px;
+color:#475569;
+text-decoration:none;
+font-weight:500;
+border-radius:8px;
+margin-bottom:4px;
+transition:all 0.3s;
+}
+
+.sidebar a:hover{
+background:var(--primary-soft);
+color:var(--primary);
+}
+
+/* CONTENT */
+
+.content-area{
+flex:1;
+padding:3rem 2.5rem;
+}
+
+.docs-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.doc-card{
+background:white;
+border:1px solid #e2e8f0;
+border-radius:12px;
+padding:1.5rem;
+text-decoration:none;
+color:inherit;
+display:flex;
+flex-direction:column;
+height:100%;
+transition:0.25s;
+}
+
+.doc-card:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.doc-card h3{
+font-size:1.1rem;
+font-weight:700;
+color:var(--primary);
+margin-bottom:10px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.doc-card p{
+font-size:0.9rem;
+color:#64748b;
+line-height:1.5;
+margin:0;
+}
+
+/* FOOTER */
+
+.footer{
+background:white;
+border-top:1px solid #e2e8f0;
+padding:60px 0 25px 0;
+margin-top:60px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:40px;
+}
+
+.footer-brand h5{
+font-weight:700;
+margin-bottom:10px;
+}
+
+.footer-brand p{
+font-size:0.9rem;
+color:#64748b;
+max-width:300px;
+}
+
+.footer h6{
+font-size:0.85rem;
+text-transform:uppercase;
+color:#94a3b8;
+margin-bottom:12px;
+}
+
+.footer a{
+display:block;
+text-decoration:none;
+color:#475569;
+font-size:0.9rem;
+margin-bottom:8px;
+}
+
+.footer a:hover{
+color:var(--primary);
+}
+
+.footer-bottom{
+margin-top:40px;
+padding-top:20px;
+border-top:1px solid #e2e8f0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.socials a{
+font-size:1.2rem;
+margin-right:10px;
+text-decoration:none;
+}
+
+.copyright{
+font-size:0.85rem;
+color:#94a3b8;
+}
+
+/* MOBILE */
+
+@media(max-width:992px){
+
+.sidebar{
+position:fixed;
+left:-100%;
+z-index:1050;
+box-shadow:10px 0 30px rgba(0,0,0,0.1);
+}
+
+.sidebar.show{
+left:0;
+}
+
+.overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.4);
+z-index:1040;
+opacity:0;
+transition:0.3s;
+}
+
+.overlay.active{
+display:block;
+opacity:1;
+}
+
+.content-area{
+padding:2rem 1.5rem 3rem 1.5rem;
+}
+
+.footer-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+.footer-bottom{
+flex-direction:column;
+text-align:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<nav class="navbar">
+<div class="navbar-left">
+<button class="btn btn-primary d-lg-none me-1" onclick="toggleSidebar()">☰</button>
+<a class="navbar-brand" href="#">📚 MonDocs</a>
+</div>
+
+<div class="search-box">
+<input type="text" placeholder="Rechercher...">
+</div>
+</nav>
+
+<div class="main-wrapper">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sidebar-title">Menu</div>
+
+<a href="single.html?section=intro">📘 Introduction</a>
+<a href="single.html?section=config">⚙️ Configuration</a>
+<a href="single.html?section=api">🔌 API Reference</a>
+<a href="single.html?section=examples">💡 Exemples</a>
+<a href="single.html?section=contact">📩 Contact</a>
+
+</aside>
+
+<main class="content-area">
+
+<div class="hero mb-4">
+<h1>Documentation</h1>
+<p class="lead text-muted">Tout ce qu'il faut savoir pour démarrer et maîtriser notre plateforme.</p>
+</div>
+
+<div class="docs-grid">
+
+<a href="single.html?section=intro" class="doc-card">
+<h3>📘 Introduction</h3>
+<p>Découvrir les concepts clés.</p>
+</a>
+
+<a href="single.html?section=config" class="doc-card">
+<h3>⚙️ Configuration</h3>
+<p>Guide d'installation et paramètres.</p>
+</a>
+
+<a href="single.html?section=api" class="doc-card">
+<h3>🔌 API Reference</h3>
+<p>Intégration des services pour dev.</p>
+</a>
+
+<a href="single.html?section=examples" class="doc-card">
+<h3>💡 Exemples</h3>
+<p>Cas d'étude et code prêt à l'emploi.</p>
+</a>
+
+<a href="single.html?section=contact" class="doc-card">
+<h3>📩 Contact</h3>
+<p>Support technique rapide.</p>
+</a>
+
+</div>
+
+</main>
+
+</div>
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-brand">
+<h5>📚 MonDocs</h5>
+<p>Plateforme de documentation moderne pour centraliser vos guides, API et exemples.</p>
+</div>
+
+<div>
+<h6>Documentation</h6>
+<a href="#">Introduction</a>
+<a href="#">Configuration</a>
+<a href="#">API</a>
+<a href="#">Exemples</a>
+</div>
+
+<div>
+<h6>Plateforme</h6>
+<a href="#">Dashboard</a>
+<a href="#">API Status</a>
+<a href="#">Changelog</a>
+<a href="#">Roadmap</a>
+</div>
+
+<div>
+<h6>Support</h6>
+<a href="#">Contact</a>
+<a href="#">Centre d'aide</a>
+<a href="#">Communauté</a>
+<a href="#">Support technique</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<div class="socials">
+<a href="#">🐦</a>
+<a href="#">💼</a>
+<a href="#">💻</a>
+</div>
+
+<div class="copyright">
+© 2026 MonDocs — Tous droits réservés
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+function toggleSidebar(){
+
+document.getElementById('sidebar').classList.toggle('show');
+document.getElementById('overlay').classList.toggle('active');
+
+}
+
+</script>
+
+</body>
+</html>

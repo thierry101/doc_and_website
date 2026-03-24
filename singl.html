@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonDocs — Détail</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0d6efd;--primary-soft:#eef6ff;--bg-light:#f8f9fc;--sidebar-width:250px;--navbar-height:60px;}
+body{font-family:'Inter',sans-serif;background-color:var(--bg-light);color:#334155;overflow-x:hidden;}
+.navbar{background:var(--primary);height:var(--navbar-height);padding:0 1rem;position:sticky;top:0;display:flex;align-items:center;gap:1rem;z-index:1060;}
+.navbar-left{display:flex;align-items:center;gap:0.5rem;}
+.navbar-brand{font-weight:700;color:white !important;display:flex;align-items:center;gap:10px;}
+.search-box{margin-left:auto;max-width:300px;position:relative;}
+.search-box input{border-radius:20px;border:none;padding:0.4rem 2.5rem 0.4rem 1rem;font-size:0.9rem;background:rgba(255,255,255,0.2);color:white;transition:0.3s;}
+.search-box input::placeholder{color:rgba(255,255,255,0.7);}
+.search-box input:focus{background:white;color:var(--primary);outline:none;box-shadow:none;}
+.search-box::after{content:'🔍';position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;}
+.main-wrapper{display:flex;min-height:calc(100vh - var(--navbar-height));}
+.content-area{flex:1;padding:3rem 2.5rem;}
+.sidebar{width:var(--sidebar-width);background:white;border-right:1px solid #e2e8f0;padding:2rem 1.2rem;position:sticky;top:var(--navbar-height);height:calc(100vh - var(--navbar-height));overflow-y:auto;}
+.sidebar-title{font-size:0.75rem;text-transform:uppercase;color:#94a3b8;font-weight:700;margin:1.5rem 0 1rem 0;}
+.sidebar a{display:flex;align-items:center;gap:12px;padding:10px 15px;color:#475569;text-decoration:none;font-weight:500;border-radius:8px;margin-bottom:4px;transition:all 0.3s;}
+.sidebar a:hover{background:var(--primary-soft);color:var(--primary);}
+.section-title{font-size:1.5rem;font-weight:700;color:var(--primary);margin-bottom:1rem;}
+.section-content{font-size:1rem;color:#475569;line-height:1.6;}
+@media(max-width:992px){.sidebar{position:fixed;left:-100%;z-index:1050;box-shadow:10px 0 30px rgba(0,0,0,0.1);}
+.sidebar.show{left:0;}.content-area{padding:2rem 1.5rem 3rem 1.5rem;}.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:1040;opacity:0;transition:0.3s;}
+.overlay.active{display:block;opacity:1;}.navbar .search-box{margin:0 auto;max-width:90%;}.navbar .search-box input{width:100%;}}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<nav class="navbar">
+    <div class="navbar-left">
+        <button class="btn btn-primary d-lg-none me-1" onclick="toggleSidebar()">☰</button>
+        <a class="navbar-brand" href="index.html">📚 MonDocs</a>
+    </div>
+    <div class="search-box"><input type="text" placeholder="Rechercher..."></div>
+</nav>
+
+<div class="main-wrapper">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title">Menu</div>
+        <a href="single.html?section=intro">📘 Introduction</a>
+        <a href="single.html?section=config">⚙️ Configuration</a>
+        <a href="single.html?section=api">🔌 API Reference</a>
+        <a href="single.html?section=examples">💡 Exemples</a>
+        <a href="single.html?section=contact">📩 Contact</a>
+    </aside>
+
+    <main class="content-area">
+        <div id="doc-section">
+            <!-- Contenu dynamique -->
+        </div>
+    </main>
+</div>
+
+<script>
+const sections = {
+    intro: {
+        title: "📘 Introduction",
+        content: "<p>Bienvenue dans la documentation de MonDocs ! Ici, vous trouverez les concepts clés pour bien démarrer.</p>"
+    },
+    config: {
+        title: "⚙️ Configuration",
+        content: "<p>Suivez ce guide pour installer et configurer correctement votre environnement.</p>"
+    },
+    api: {
+        title: "🔌 API Reference",
+        content: "<p>Documentation complète pour l'intégration et l'utilisation de nos APIs.</p>"
+    },
+    examples: {
+        title: "💡 Exemples",
+        content: "<p>Des cas pratiques et du code prêt à l'emploi pour accélérer vos projets.</p>"
+    },
+    contact: {
+        title: "📩 Contact",
+        content: "<p>Pour toute question, contactez notre support technique rapidement.</p>"
+    }
+};
+
+function getQueryParam(param){
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+}
+
+function loadSection(){
+    const sectionKey = getQueryParam('section') || 'intro';
+    const section = sections[sectionKey] || sections['intro'];
+
+    const container = document.getElementById('doc-section');
+    container.innerHTML = `<h1 class="section-title">${section.title}</h1><div class="section-content">${section.content}</div>`;
+}
+
+// Sidebar toggle
+function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('show');
+    document.getElementById('overlay').classList.toggle('active');
+}
+
+// Initial load
+loadSection();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-title">Menu</div>
+
+  {% for category in categories|dictsort:"ordre" %}
+  {% if category.slug == 'introduction' %}
+    <a href="{% url 'manual:home_doc' %}">
+        {{ category.icone }}
+        {{ category.titre }}
+    </a>
+  
+  {% else %}
+  <a href="{% url 'manual:home_sub_cat' category.slug %}">
+        {{ category.icone }}
+        {{ category.titre }}
+    </a>
+  {% endif %}
+  {% endfor %}
+
+</aside>

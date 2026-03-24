@@ -1,0 +1,18 @@
+{% include "public/header.html" %}
+
+{% include "public/navbar.html" %}
+
+<div class="main-wrapper">
+
+{% include "public/sidebar.html" %}
+
+<main class="content-area">
+
+{% block content %}
+{% endblock %}
+
+</main>
+
+</div>
+
+{% include "public/footer.html" %}
